@@ -8,15 +8,15 @@ namespace AAEmu.UnitTests.Models.Game.DoodadObj.Funcs;
 public class DoodadFuncLootItemTests
 {
     [Test]
-    public async Task Use_MoneyLoot_DoubleIncrementsDueToAddMoney()
+    public async Task Use_MoneyLoot_GrantsMoneyOnce()
     {
         var character = new Character(new UnitCustomModelParams());
         var owner = new Doodad();
         var function = new DoodadFuncLootItem
         {
             ItemId = 500,
-            CountMin = 1,
-            CountMax = 2,
+            CountMin = 2,
+            CountMax = 3,
             Percent = 10000
         };
 
