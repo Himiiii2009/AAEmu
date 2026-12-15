@@ -1,10 +1,8 @@
-using AAEmu.Commons.Network;
+﻿using AAEmu.Commons.Network;
 using AAEmu.Game.Core.Network.Game;
-using AAEmu.Game.Core.Managers;
 using AAEmu.Game.Models.Game.DoodadObj;
 using AAEmu.Game.Models.Game.Units;
 using AAEmu.Game.Models.Game.World.Interactions;
-using AAEmu.Game.Models.Tasks.Doodads;
 using System.Linq;
 
 namespace AAEmu.Game.Core.Packets.C2G;
@@ -65,11 +63,8 @@ public class CSLootOpenBagPacket() : GamePacket(CSOffsets.CSLootOpenBagPacket, 1
             }
 
             // Other loot-driven doodads (e.g. ship debris with DoodadFuncLootItem/LootPack/Cutdowning):
-            // legacy path is fine.
+            // Let the doodad's own phase functions (DoodadFuncFinal / NextPhase -1) decide whether it despawns.
             doodad.Use(Connection.ActiveChar, 0);
-            // For one-shot loot doodads, remove object when it transitions out of loot-capable funcs.
-            if (!IsFuncDrivenLootDoodad(doodad))
-                TaskManager.Instance.Schedule(new DoodadDeleteTask(doodad));
             return true;
         }
 
